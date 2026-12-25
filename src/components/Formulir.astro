@@ -1,0 +1,112 @@
+---
+import { BULAN, KONTAK } from '../data/situs';
+// Kata di formulir mengikuti kontak yang diisi di situs.ts
+const lewatEmail = !KONTAK.whatsapp && !!KONTAK.email;
+const alat = lewatEmail ? 'email' : 'WhatsApp';
+---
+<section id="konsultasi" class="bagian" aria-labelledby="judul-form" data-peran="sekolah">
+  <div class="blok gelap">
+    <div class="ajakan">
+      <h2 id="judul-form"><span class="u-sekolah">Rancang perjalanan siswa Anda</span><span class="u-kampus">Kenalkan kampus Anda ke SMA</span></h2>
+      <p class="besar u-sekolah">Konsultasi gratis, kami hubungi lewat WhatsApp</p>
+      <p class="besar u-kampus">Kami hubungi lewat WhatsApp</p>
+    </div>
+    <div class="kartu">
+      <form id="form-konsultasi" data-whatsapp={KONTAK.whatsapp} data-email={KONTAK.email} data-catatan={KONTAK.catatan}>
+        <fieldset class="peran">
+          <legend>Saya dari</legend>
+          <label class="sekolah"><input type="radio" name="peran" value="sekolah" checked /><span>Sekolah</span></label>
+          <label class="kampus"><input type="radio" name="peran" value="kampus" /><span>Kampus</span></label>
+        </fieldset>
+        <div class="isian penuh">
+          <label for="instansi"><span class="u-sekolah">Nama sekolah</span><span class="u-kampus">Nama kampus</span></label>
+          <input id="instansi" name="instansi" autocomplete="organization" required data-pesan="Isi nama sekolah atau kampus" aria-describedby="e-instansi" />
+          <p class="salah" id="e-instansi"></p>
+        </div>
+        <div class="isian">
+          <label for="nama">Nama Anda</label>
+          <input id="nama" name="nama" autocomplete="name" required data-pesan="Isi nama Anda" aria-describedby="e-nama" />
+          <p class="salah" id="e-nama"></p>
+        </div>
+        <div class="isian">
+          <label for="telepon">Nomor WhatsApp</label>
+          <input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" placeholder="08…" required pattern="[\+]?[0-9 \-]{9,18}" data-pesan="Isi nomor WhatsApp, contoh 0812 3456 7890" aria-describedby="e-telepon" />
+          <p class="salah" id="e-telepon"></p>
+        </div>
+        <div class="isian u-sekolah">
+          <label for="jumlah">Jumlah siswa</label>
+          <input id="jumlah" name="jumlah" inputmode="numeric" pattern="[0-9]{1,4}" placeholder="Contoh: 120" data-pesan="Isi dengan angka, contoh 120" aria-describedby="e-jumlah" />
+          <p class="salah" id="e-jumlah"></p>
+        </div>
+        <div class="isian u-sekolah">
+          <label for="bulan">Rencana bulan</label>
+          <select id="bulan" name="bulan"><option value="">Belum tahu</option>{BULAN.map((b) => <option>{b}</option>)}</select>
+        </div>
+        <input type="hidden" name="rencana" id="rencana" />
+        <p class="penuh rencana u-sekolah" id="rencana-baris" hidden><strong>Rencana Anda</strong><span id="rencana-teks"></span></p>
+        <button class="tombol penuh" type="submit">Kirim lewat {alat}</button>
+        <p class="penuh data">{KONTAK.catatan
+          ? 'Isian ini kami simpan hanya untuk membalas Anda.'
+          : 'Website ini tidak menyimpan isian Anda.'}</p>
+        <p class="penuh kabar" id="kabar-form" role="alert"></p>
+      </form>
+      <div id="form-siap" tabindex="-1" hidden>
+        <h3 class="serif">Pesan Anda sudah siap</h3>
+        <p>Tekan kirim di {lewatEmail ? 'aplikasi email' : 'WhatsApp'} supaya sampai ke kami.</p>
+        <a class="tombol" id="buka-lagi" href="#konsultasi" target="_blank" rel="noopener">Buka {alat} lagi</a>
+        <button type="button" id="ubah-data">Ubah data</button>
+      </div>
+      <noscript><p>Formulir ini memerlukan JavaScript.{KONTAK.whatsapp && <> Hubungi kami di <a href={`https://wa.me/${KONTAK.whatsapp}`}>WhatsApp</a>.</>}</p></noscript>
+    </div>
+  </div>
+</section>
+<script>
+  import '../scripts/formulir';
+</script>
+<style>
+  .blok { background: var(--marun); padding: 28px 16px 16px; display: grid; gap: 20px; }
+  .ajakan { padding-inline: 4px; }
+  h2 { color: #fff; }
+  .ajakan p { margin-top: 16px; color: var(--lembut); font-size: 1rem; }
+  .kartu { background: #fff; border-radius: 16px; padding: 20px; color: var(--teks); }
+  .kartu :focus-visible { outline-color: var(--marun); }
+  form { display: grid; gap: 16px; }
+  form[hidden] { display: none; }
+  fieldset { border: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  legend, label { color: var(--tinta); font-size: 0.875rem; font-weight: 600; line-height: 1.45; }
+  legend { padding: 0; margin-bottom: 8px; }
+  .peran label { position: relative; cursor: pointer; }
+  .peran input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .peran span { display: grid; place-items: center; min-height: 48px; padding: 8px; border-radius: 12px; background: var(--muda); font-size: 1rem; text-align: center; line-height: 1.25; transition: background-color var(--gerak); }
+  .peran .sekolah input:checked + span { background: var(--pink); box-shadow: inset 0 0 0 2px var(--marun); }
+  .peran .kampus input:checked + span { background: var(--biru); box-shadow: inset 0 0 0 2px var(--marun); }
+  .peran input:focus-visible + span { outline: 3px solid var(--marun); outline-offset: 3px; }
+  .isian { display: grid; gap: 8px; align-content: start; }
+  .isian input, .isian select { width: 100%; height: 48px; padding: 0 16px; border: 1px solid #a18f97; border-radius: 12px; background: var(--muda); color: var(--tinta); }
+  .isian input::placeholder { color: #6f5c65; opacity: 1; }
+  .isian input:focus-visible, .isian select:focus-visible { outline: 2px solid var(--marun); outline-offset: 0; border-radius: 12px; }
+  .isian [aria-invalid='true'] { border-color: #b3261e; box-shadow: inset 0 0 0 1px #b3261e; }
+  .salah, .kabar { color: #b3261e; font-size: 0.875rem; line-height: 1.45; font-weight: 500; }
+  .salah:empty, .kabar:empty { display: none; }
+  [data-peran='kampus'] .u-sekolah, [data-peran='sekolah'] .u-kampus { display: none; }
+  .rencana { padding: 12px 16px; border-radius: 12px; background: var(--pink); color: var(--tinta); font-size: 0.875rem; line-height: 1.5; }
+  .rencana strong { display: block; font-weight: 600; }
+  .data { font-size: 0.875rem; line-height: 1.5; }
+  form .tombol { width: 100%; padding-inline: 12px; }
+  #form-siap { display: grid; gap: 16px; justify-items: start; outline: none; }
+  #form-siap[hidden] { display: none; }
+  #form-siap h3 { color: var(--tinta); }
+  #ubah-data { border: 0; background: none; padding: 8px 0; color: var(--marun); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  @media (min-width: 560px) {
+    form { grid-template-columns: 1fr 1fr; }
+    .penuh, .peran { grid-column: 1 / -1; }
+  }
+  @media (min-width: 1000px) {
+    .blok { grid-template-columns: minmax(0, 1fr) clamp(440px, 45%, 592px); align-items: center; gap: clamp(40px, 4.5vw, 64px); padding: 40px; }
+    .ajakan { padding: 0; }
+    h2 { max-width: 12em; }
+    .ajakan p { margin-top: 24px; font-size: 1.25rem; max-width: 25em; }
+    .kartu { border-radius: 20px; padding: 32px; }
+    form { gap: 20px 16px; }
+  }
+</style>

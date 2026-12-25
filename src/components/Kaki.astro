@@ -1,0 +1,31 @@
+---
+import Logo from './Logo.astro';
+import { KONTAK, MENU, SITUS } from '../data/situs';
+---
+<footer class="lebar">
+  <div class="merek"><Logo tinggi={40} /><p>{SITUS.perusahaan}</p></div>
+  <div class="kolom">
+    <nav aria-label="Halaman"><h2>Halaman</h2>{MENU.slice(0, 4).map((m) => <a href={m.ke}>{m.teks}</a>)}</nav>
+    <nav aria-label="Bantuan"><h2>Bantuan</h2>{MENU.slice(4).map((m) => <a href={m.ke}>{m.teks}</a>)}</nav>
+    <address>
+      <h2>Kontak</h2>
+      {KONTAK.whatsapp && <a href={`https://wa.me/${KONTAK.whatsapp}`}>WhatsApp +{KONTAK.whatsapp}</a>}
+      {KONTAK.email && <a href={`mailto:${KONTAK.email}`}>{KONTAK.email}</a>}
+      <span>{KONTAK.kota}</span>
+    </address>
+  </div>
+</footer>
+<style>
+  footer { display: grid; gap: 32px; padding-block: 40px 48px; }
+  .merek p { margin-top: 16px; }
+  .kolom { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+  h2 { font: 600 1rem/1.5 var(--isi); letter-spacing: 0; }
+  nav, address { display: grid; gap: 8px; align-content: start; font-style: normal; overflow-wrap: anywhere; }
+  nav { gap: 0; }
+  a { justify-self: start; padding-block: 9px; text-decoration: underline transparent; text-underline-offset: 4px; transition: text-decoration-color var(--gerak); }
+  a:hover { text-decoration-color: currentColor; }
+  @media (min-width: 720px) {
+    footer { grid-template-columns: 1fr auto; padding-block: 64px; }
+    .kolom { grid-template-columns: repeat(3, auto); gap: clamp(32px, 6vw, 96px); }
+  }
+</style>

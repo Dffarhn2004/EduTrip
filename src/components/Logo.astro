@@ -1,0 +1,15 @@
+---
+import { PAPAN_EMAS, TIANG, TITIK_I, TULISAN } from '../data/logo';
+interface Props { tinggi?: number }
+const { tinggi = 40 } = Astro.props;
+---
+<svg class="logo" width={Math.round((tinggi * 516) / 130)} height={tinggi} viewBox="0 -4 516 130" role="img" aria-label="EduTrip">
+  <g transform="translate(-14 -4.5) scale(1.72)" stroke-width="2.4" stroke-linejoin="round">
+    <path d={TIANG} fill="var(--marun)" stroke="var(--marun)"></path>
+    <path d={PAPAN_EMAS} fill="var(--emas)" stroke="var(--emas)"></path>
+  </g>
+  <g transform="translate(112 0)">
+    <path d={TULISAN} fill="var(--tinta)"></path>
+    <path d={TITIK_I} fill="var(--emas)" stroke="var(--emas)" stroke-width="2" stroke-linejoin="round"></path>
+  </g>
+</svg>

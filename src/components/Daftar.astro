@@ -1,0 +1,19 @@
+---
+interface Props { isi: string[] }
+const { isi } = Astro.props;
+---
+<ul>
+  {isi.map((s) => (
+    <li>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      <span>{s}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  li { display: flex; gap: 16px; align-items: flex-start; padding-block: 12px; color: var(--tinta); font-weight: 500; line-height: 1.5; }
+  li + li { border-top: 1px solid var(--garis); }
+  svg { flex: none; margin-top: 2px; color: var(--marun); }
+  :global(.gelap) li { color: #fff; border-color: rgb(255 255 255 / 0.18); }
+  :global(.gelap) svg { color: var(--emas); }
+</style>

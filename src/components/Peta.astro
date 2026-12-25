@@ -1,0 +1,61 @@
+---
+// Peta ilustrasi Jogja (utara di atas, tidak berskala). Rute digambar oleh scripts/peta.ts.
+import Ikon from './Ikon.astro';
+import { KEPING, TEMPAT, type Tempat } from '../data/situs';
+const awal = new Set(KEPING.filter((k) => k.awal).map((k) => k.tempat));
+---
+<figure class="peta">
+  <svg id="peta-jogja" viewBox="0 0 480 420" role="img" aria-label="Peta ilustrasi Jogja">
+    <path class="laut" d="M-600 378 H0 C 60 364, 120 392, 180 380 S 300 362, 360 378 S 450 392, 480 376 H1080 V1000 H-600 Z" />
+    <path class="gunung" d="M262 92 L308 36 Q 313 42 318 36 Q 323 42 328 36 L374 92 Z" />
+    <path class="jalan" d="M194 242 L250 130 L312 92 M194 242 L398 196 L900 120 M194 242 L282 318 L308 374 M194 242 L86 272 L-500 360 M194 242 L-400 40" />
+    <rect class="jalan" x="122" y="178" width="164" height="124" rx="58" />
+    <text class="alam" x="382" y="70">Merapi</text>
+    <text class="alam" x="240" y="404" text-anchor="middle">Laut Selatan</text>
+    <path class="rute" d="" />
+    {(Object.entries(TEMPAT) as [Tempat, (typeof TEMPAT)[Tempat]][]).map(([id, t]) => (
+      <g class:list={['titik', id, awal.has(id) && 'aktif']} data-tempat={id} data-x={t.x} data-y={t.y} transform={`translate(${t.x} ${t.y})`}>
+        <g class="isi">
+          <circle class="bulat" r="23" />
+          <g transform="translate(-13 -13)"><Ikon nama={t.ikon} ukuran={26} /></g>
+          <g class="nomor"><circle cx="19" cy="-17" r="11" /><text x="19" y="-17"></text></g>
+        </g>
+        <text class:list={['nama', t.samping && 'samping']} x={t.samping ? -32 : 0} y={t.samping ? 8 : 43}>{t.nama}</text>
+      </g>
+    ))}
+    <g class="bus">
+      <circle r="15" />
+      <g transform="translate(-11 -11)"><Ikon nama="bus" ukuran={22} /></g>
+    </g>
+  </svg>
+  <figcaption>Peta ilustrasi</figcaption>
+</figure>
+<style>
+  .peta { position: relative; aspect-ratio: 480 / 420; overflow: hidden; border-radius: 24px; background: var(--muda); }
+  .peta > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  figcaption { position: absolute; right: 14px; bottom: 6px; font-size: 0.6875rem; }
+  .laut { fill: var(--biru); }
+  .gunung { fill: var(--lembut); }
+  .jalan { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  text { font-family: var(--isi); }
+  .alam { fill: var(--teks); font-size: 15px; }
+  .nama { fill: var(--teks); font-size: 17px; text-anchor: middle; paint-order: stroke; stroke: var(--muda); stroke-width: 5px; stroke-linejoin: round; }
+  .bulat { fill: #fff; stroke: rgb(106 18 48 / 0.25); stroke-width: 1.5; transition: fill var(--gerak), stroke var(--gerak); }
+  .isi { opacity: 0.55; transform-box: fill-box; transform-origin: center; transition: opacity var(--gerak); }
+  .nama.samping { text-anchor: end; }
+  .nomor { display: none; }
+  .nomor circle { fill: var(--marun); }
+  .nomor text { fill: #fff; font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .aktif .isi { opacity: 1; animation: muncul 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .aktif .bulat { fill: var(--pink); stroke: var(--marun); stroke-width: 2.5; }
+  .aktif.kampus .bulat { fill: var(--biru); }
+  .aktif.industri .bulat { fill: #fdeecb; }
+  .aktif .nama { fill: var(--tinta); font-weight: 600; }
+  .aktif .nomor { display: inline; }
+  .rute { fill: none; stroke: var(--marun); stroke-width: 3.5; stroke-linecap: round; }
+  .bus { opacity: 0; }
+  .bus circle { fill: #fff; stroke: var(--marun); stroke-width: 2; }
+  :global(.bus.jalan) { opacity: 1; }
+  @keyframes muncul { from { transform: scale(0.6); } }
+  @media (min-width: 720px) { .peta { grid-area: peta; aspect-ratio: auto; min-height: 340px; } }
+</style>

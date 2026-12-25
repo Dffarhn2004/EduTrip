@@ -1,0 +1,15 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Logo from '../components/Logo.astro';
+---
+<Dasar judul="Halaman tidak ditemukan | EduTrip" indeks={false}>
+  <main class="lebar">
+    <a href="/" aria-label="EduTrip, ke halaman utama"><Logo tinggi={40} /></a>
+    <h1>Halaman ini tidak ada</h1>
+    <p class="besar">Tautannya mungkin salah atau halamannya sudah dipindah.</p>
+    <a class="tombol" href="/">Ke halaman utama</a>
+  </main>
+</Dasar>
+<style>
+  main { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 24px; padding-block: 48px; }
+</style>

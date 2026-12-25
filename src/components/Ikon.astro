@@ -1,0 +1,14 @@
+---
+import { IKON, type NamaIkon } from '../data/ikon';
+interface Props { nama: NamaIkon; ukuran?: number }
+const { nama, ukuran = 40 } = Astro.props;
+const { garis, isi } = IKON[nama];
+---
+<svg width={ukuran} height={ukuran} viewBox="0 0 32 32" aria-hidden="true">
+  <path d={isi} fill="var(--emas)"></path>
+  <path d={garis} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<style>
+  svg { flex: none; color: var(--marun); }
+  :global(.gelap) svg { color: #fff; }
+</style>

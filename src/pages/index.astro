@@ -1,0 +1,40 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import Kepala from '../components/Kepala.astro';
+import Pembuka from '../components/Pembuka.astro';
+import Program from '../components/Program.astro';
+import Untuk from '../components/Untuk.astro';
+import Susun from '../components/Susun.astro';
+import Jogja from '../components/Jogja.astro';
+import CaraKerja from '../components/CaraKerja.astro';
+import TanyaJawab from '../components/TanyaJawab.astro';
+import Formulir from '../components/Formulir.astro';
+import Kaki from '../components/Kaki.astro';
+import baca from '../assets/foto/baca.jpg';
+import { AJAKAN_KAMPUS, SITUS, TANYA, UNTUK_KAMPUS, UNTUK_SEKOLAH } from '../data/situs';
+
+const data = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: SITUS.nama, legalName: SITUS.perusahaan, url: Astro.site?.href, logo: new URL('/apple-touch-icon.png', Astro.site).href },
+    { '@type': 'WebSite', name: SITUS.nama, url: Astro.site?.href, inLanguage: 'id' },
+    { '@type': 'FAQPage', mainEntity: TANYA.map((t) => ({ '@type': 'Question', name: t.tanya, acceptedAnswer: { '@type': 'Answer', text: t.jawab } })) },
+  ],
+};
+---
+<Dasar data={data}>
+  <a class="tombol lewati" href="#isi">Langsung ke isi</a>
+  <Kepala />
+  <main id="isi">
+    <Pembuka />
+    <Program />
+    <Untuk id="sekolah" judul="Study tour yang lebih bermakna untuk sekolah Anda" isi={UNTUK_SEKOLAH} tombol="Rancang study tour" foto={baca} alt="Tiga siswi SMA membaca buku bersama di taman" posisi="32% 40%" />
+    <Untuk id="kampus" judul="Kenalkan kampus Anda ke lebih banyak SMA" isi={UNTUK_KAMPUS} ajakan={AJAKAN_KAMPUS} tombol="Diskusikan kemitraan" />
+    <Susun />
+    <Jogja />
+    <CaraKerja />
+    <TanyaJawab />
+    <Formulir />
+  </main>
+  <Kaki />
+</Dasar>

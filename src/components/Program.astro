@@ -1,0 +1,70 @@
+---
+import { Picture } from 'astro:assets';
+import Daftar from './Daftar.astro';
+import Ikon from './Ikon.astro';
+import kampus from '../assets/foto/kampus.jpg';
+import tangan from '../assets/foto/tangan.jpg';
+import wisuda from '../assets/foto/wisuda.jpg';
+import { JALUR_MASUK, SYARAT } from '../data/situs';
+const f = ['avif', 'webp'] as const;
+---
+<section id="program" class="bagian lebar" aria-labelledby="judul-program">
+  <h2 id="judul-program">Satu perjalanan, tiga bekal</h2>
+  <div class="bekal">
+    <article class="kenal">
+      <div class="foto"><Picture src={kampus} formats={[...f]} widths={[480, 760, 1072]} sizes="(min-width: 1000px) 38vw, 100vw" alt="Gedung kampus dengan halaman hijau dan pepohonan" class="isi-foto" /></div>
+      <div class="teks">
+        <header><Ikon nama="kampus" /><h3 class="serif">Mengenal kampus</h3></header>
+        <p>Fasilitas, program studi, dan kehidupan mahasiswa</p>
+      </div>
+    </article>
+    <article class="praktik">
+      <div class="teks">
+        <header><Ikon nama="praktik" /><h3 class="serif">Belajar dengan mencoba</h3></header>
+        <p>Workshop, kunjungan industri, dan kewirausahaan</p>
+      </div>
+      <div class="foto"><Picture src={tangan} formats={[...f]} widths={[400, 760]} sizes="(min-width: 1000px) 22vw, 100vw" alt="Tangan merakit komponen robot di atas meja" class="isi-foto" /></div>
+    </article>
+    <article class="jalur gelap">
+      <div class="teks">
+        <header><Ikon nama="jalur" /><h3 class="serif">Memahami jalur masuk</h3></header>
+        <Daftar isi={JALUR_MASUK} />
+        <p class="syarat">{SYARAT}</p>
+      </div>
+      <div class="foto"><Picture src={wisuda} formats={[...f]} widths={[400, 760]} sizes="(min-width: 1000px) 22vw, 100vw" alt="Wisudawan bertoga di depan deretan bendera" class="isi-foto" /></div>
+    </article>
+  </div>
+</section>
+<style>
+  .bekal { display: grid; gap: 16px; margin-top: 24px; }
+  article { display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; color: var(--tinta); }
+  .kenal { background: var(--biru); }
+  .praktik { background: var(--muda); }
+  .jalur { background: var(--marun); }
+  .jalur h3 { color: #fff; }
+  .teks { padding: 24px; }
+  header { display: grid; gap: 8px; margin-bottom: 8px; }
+  .foto { height: 208px; order: -1; }
+  .jalur .foto { display: none; }
+  .kenal .foto :global(img) { object-position: 38% 65%; }
+  .foto :global(img) { object-position: 60% 60%; }
+  .jalur .foto :global(img) { object-position: 24% 50%; }
+  .syarat { margin-top: 8px; color: var(--lembut); font-size: 0.875rem; line-height: 1.5; }
+  @media (min-width: 720px) {
+    .praktik, .jalur { display: grid; grid-template-columns: 1fr 40%; }
+    .praktik .foto, .jalur .foto { display: block; height: auto; order: 0; position: relative; }
+    .praktik .foto :global(picture), .jalur .foto :global(picture) { position: absolute; inset: 0; }
+    .kenal .foto { height: 340px; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .teks { padding: 32px; }
+  }
+  @media (min-width: 1000px) {
+    .bekal { grid-template-columns: 536fr 760fr; grid-template-rows: 1fr 1fr; margin-top: 40px; }
+    .kenal { grid-row: 1 / 3; }
+    .kenal .foto { flex: 1; height: auto; min-height: 340px; position: relative; }
+    .kenal .foto :global(picture) { position: absolute; inset: 0; }
+    .jalur header { margin-bottom: 8px; }
+    .teks { min-height: 288px; }
+    .kenal .teks { min-height: 0; padding-bottom: 40px; }
+  }
+</style>

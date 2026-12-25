@@ -1,0 +1,36 @@
+---
+import { Picture } from 'astro:assets';
+import Ikon from './Ikon.astro';
+import batik from '../assets/foto/batik.jpg';
+import prambanan from '../assets/foto/prambanan.jpg';
+import tugu from '../assets/foto/tugu.jpg';
+const isi = [
+  { nama: 'Candi Prambanan', ikon: 'candi', foto: prambanan, alt: 'Deretan candi Prambanan di bawah langit biru', sizes: '(min-width: 1000px) 46vw, 100vw', widths: [480, 800, 1312] },
+  { nama: 'Batik tulis', ikon: 'kawung', foto: batik, alt: 'Pengrajin membatik kain dengan canting', sizes: '(min-width: 1000px) 22vw, 50vw', widths: [360, 624] },
+  { nama: 'Tugu Jogja', ikon: 'tugu', foto: tugu, alt: 'Tugu Jogja berwarna putih dengan pucuk keemasan', sizes: '(min-width: 1000px) 22vw, 50vw', widths: [360, 624] },
+] as const;
+---
+<section id="jogja" class="bagian lebar" aria-labelledby="judul-jogja">
+  <h2 id="judul-jogja">Belajar di kota pelajar</h2>
+  <div class="galeri">
+    {isi.map((g) => (
+      <figure>
+        <Picture src={g.foto} formats={['avif', 'webp']} widths={[...g.widths]} sizes={g.sizes} alt={g.alt} class="isi-foto" />
+        <figcaption><Ikon nama={g.ikon} ukuran={32} />{g.nama}</figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+<style>
+  .galeri { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; margin-top: 24px; }
+  figure:first-child { grid-column: 1 / -1; }
+  figure :global(picture) { height: clamp(176px, 40vw, 300px); border-radius: 20px; overflow: hidden; }
+  figure:first-child :global(picture) { height: clamp(240px, 56vw, 420px); }
+  figcaption { display: flex; align-items: center; gap: 12px; margin-top: 12px; color: var(--tinta); font-weight: 600; }
+  @media (min-width: 1000px) {
+    .galeri { grid-template-columns: 656fr 312fr 312fr; margin-top: 40px; }
+    figure:first-child { grid-column: auto; }
+    figure :global(picture), figure:first-child :global(picture) { height: 400px; border-radius: 24px; }
+    figcaption { margin-top: 16px; }
+  }
+</style>

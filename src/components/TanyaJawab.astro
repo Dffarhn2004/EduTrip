@@ -1,0 +1,24 @@
+---
+import { TANYA } from '../data/situs';
+---
+<section id="tanya-jawab" class="bagian lebar" aria-labelledby="judul-tanya">
+  <div class="dua">
+    <h2 id="judul-tanya">Yang sering ditanyakan</h2>
+    <dl>
+      {TANYA.map((t) => <div><dt>{t.tanya}</dt><dd>{t.jawab}</dd></div>)}
+    </dl>
+  </div>
+</section>
+<style>
+  dl { margin-top: 24px; }
+  dl div { padding-block: 20px; }
+  dl div + div { border-top: 1px solid var(--garis); }
+  dl div:first-child { padding-top: 0; }
+  dt { color: var(--tinta); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+  dd { margin: 4px 0 0; max-width: 47.5em; }
+  @media (min-width: 1000px) {
+    .dua { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(40px, 7.8vw, 112px); }
+    dl { margin: 0; }
+    dl div { padding-block: 24px; }
+  }
+</style>

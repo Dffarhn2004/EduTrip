@@ -1,0 +1,104 @@
+---
+import Ikon from './Ikon.astro';
+import Peta from './Peta.astro';
+import { JAM, KEPING } from '../data/situs';
+const terpasang = new Map(KEPING.filter((k) => k.awal).map((k) => [k.awal, k]));
+---
+<section id="susun" class="bagian lebar" aria-labelledby="judul-susun">
+  <h2 id="judul-susun">Susun perjalanan Anda</h2>
+  <p class="besar">Ketuk kepingan untuk memasang atau melepasnya</p>
+  <div id="puzzle">
+    <ol>
+      {JAM.map((jam) => {
+        const k = terpasang.get(jam);
+        return (
+          <li>
+            <time datetime={jam.replace('.', ':')}>{jam}</time>
+            <div class:list={['lubang', k && 'terisi']} data-jam={jam}>
+              <button type="button" class="tempat" aria-label={`Pilih jam ${jam}`}><span>Pasang di sini</span></button>
+              {k && <button type="button" class:list={['keping', k.jenis]} data-id={k.nama} data-tempat={k.tempat}><Ikon nama={k.ikon} ukuran={28} />{k.nama}</button>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+    <Peta />
+    <div class="laci">
+      <ul>
+        {KEPING.map((k) => (
+          <li data-rumah={k.nama}>
+            {!k.awal && <button type="button" class:list={['keping', k.jenis]} data-id={k.nama} data-tempat={k.tempat}><Ikon nama={k.ikon} ukuran={28} />{k.nama}</button>}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <a class="tombol pakai" href="#konsultasi" data-peran="sekolah" id="pakai-rencana">Pakai rencana ini</a>
+    <p id="kabar-puzzle" aria-live="polite"></p>
+  </div>
+</section>
+<script>
+  import '../scripts/puzzle';
+</script>
+<style>
+  .besar { margin-top: 12px; font-size: 1rem; }
+  #puzzle { position: relative; display: grid; gap: 24px; margin-top: 24px; }
+  ol { position: relative; display: grid; gap: 8px; align-content: start; padding-block: 20px 12px; }
+  /* Tiang plang, bentuk yang sama dengan logo */
+  ol::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 11px; background: var(--marun); clip-path: polygon(50% 0, 100% 10px, 100% 100%, 0 100%, 0 10px); }
+  ol li { display: grid; grid-template-columns: 90px 1fr; }
+  /* Lubang puzzle di kanan jam: tonjolan kepingan masuk tepat ke sini */
+  time { display: grid; align-items: center; height: 52px; padding-left: 22px; background: radial-gradient(circle at calc(100% - 5px) 50%, transparent 10.5px, var(--marun) 11px); color: #fff; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .lubang { position: relative; height: 52px; margin-left: 2px; }
+  .tempat { width: 100%; height: 100%; padding: 0 20px; border: 1.5px dashed rgb(106 18 48 / 0.3); border-radius: 0 12px 12px 0; background: none; color: var(--marun); font-weight: 600; text-align: left; cursor: pointer; transition: background-color var(--gerak), border-color var(--gerak); }
+  .tempat span { visibility: hidden; }
+  .tujuan .tempat { border-color: var(--marun); background: var(--muda); }
+  .tujuan .tempat span { visibility: visible; }
+  .terisi .tempat { display: none; }
+  .sasaran .tempat { border-style: solid; background: var(--pink); }
+  .sasaran .keping { opacity: 0.5; }
+
+  .laci { display: grid; gap: 20px; align-content: start; }
+  ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; padding-left: 8px; }
+  ul li { height: 52px; border: 1.5px dashed rgb(36 18 26 / 0.14); border-radius: 12px; }
+
+  .keping { --warna: var(--muda); position: relative; display: flex; align-items: center; gap: 10px; width: 100%; height: 52px; padding: 0 22px 0 18px; border: 0; border-radius: 12px; background: radial-gradient(circle at calc(100% - 5px) 50%, transparent 10.5px, var(--warna) 11px); color: var(--tinta); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: left; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: filter var(--gerak); }
+  .keping::before { content: ''; position: absolute; left: -15px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: var(--warna); }
+  .keping:hover { filter: brightness(0.96); }
+  .keping :global(svg) { display: none; }
+  .keping.kampus { --warna: var(--biru); }
+  .keping.praktik { --warna: #fdeecb; }
+  .keping.jogja { --warna: var(--pink); }
+  ul li .keping { width: calc(100% + 3px); height: 52px; margin: -1.5px; }
+  .lubang .keping { border-radius: 0 12px 12px 0; }
+  .keping.seret { z-index: 5; cursor: grabbing; filter: drop-shadow(0 12px 20px rgb(36 18 26 / 0.22)); transition: none; }
+  #kabar-puzzle { min-height: 1.5em; font-size: 0.875rem; }
+
+  @media (min-width: 480px) { .keping :global(svg) { display: block; } }
+  @media (min-width: 720px) {
+    .keping { font-size: 1rem; }
+    #puzzle { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'jadwal peta' 'laci laci' 'pakai pakai' 'kabar kabar'; }
+    ol { grid-area: jadwal; }
+    .laci { grid-area: laci; }
+    ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; }
+    .pakai { grid-area: pakai; justify-self: start; }
+    #kabar-puzzle { grid-area: kabar; }
+  }
+  @media (min-width: 720px) and (max-width: 899px) { .keping :global(svg) { display: none; } }
+  @media (min-width: 1000px) {
+    .besar { font-size: 1.25rem; margin-top: 16px; }
+    #puzzle { margin-top: 32px; }
+    ol { gap: 12px; padding-block: 20px 12px; }
+    ol li { grid-template-columns: 100px 1fr; }
+    time, .lubang, ul li, .keping, ul li .keping { height: 60px; }
+    time { padding-left: 26px; }
+  }
+  /* Laptop: jadwal, peta, dan kepingan sejajar supaya rutenya langsung kelihatan */
+  @media (min-width: 1120px) {
+    #puzzle { grid-template-columns: minmax(300px, 4fr) minmax(0, 6fr) minmax(220px, 3fr); grid-template-rows: auto 1fr auto; grid-template-areas: 'jadwal peta laci' 'pakai peta laci' 'kabar kabar kabar'; gap: 16px 32px; }
+    ol li { grid-template-columns: 90px 1fr; }
+    time { padding-left: 22px; }
+    ul { grid-template-columns: 1fr; gap: 8px; }
+    ul li, ul li .keping { height: 48px; }
+    .pakai { align-self: start; justify-self: stretch; }
+  }
+</style>

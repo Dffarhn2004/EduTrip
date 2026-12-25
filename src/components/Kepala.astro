@@ -1,0 +1,69 @@
+---
+import Logo from './Logo.astro';
+import { MENU } from '../data/situs';
+---
+<header>
+  <div class="lebar">
+    <a class="merek" href="#atas" aria-label="EduTrip, ke atas halaman"><Logo tinggi={40} /></a>
+    <nav class="laptop" aria-label="Menu utama">
+      {MENU.map((m) => <a href={m.ke}>{m.teks}</a>)}
+    </nav>
+    <div class="kanan">
+      <a class="tombol" href="#konsultasi">Konsultasi<span>&nbsp;gratis</span></a>
+      {/* details dipakai supaya menu tetap bekerja di HP lama dan tanpa JavaScript */}
+      <details id="menu-hp">
+        <summary aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20M4 12H20M4 17H20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </summary>
+        <nav aria-label="Menu HP">
+          {MENU.map((m) => <a href={m.ke}>{m.teks}</a>)}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  // Tutup menu setelah tautan dipilih, saat mengetuk di luar menu, atau dengan tombol Esc.
+  const menu = document.querySelector<HTMLDetailsElement>('#menu-hp')!;
+  document.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    if (menu.open && (t === menu || !menu.contains(t) || t.closest('nav a'))) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+  menu.addEventListener('focusout', (e) => {
+    const ke = e.relatedTarget as Node | null;
+    if (ke && !menu.contains(ke)) menu.open = false;
+  });
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: #fff; }
+  header .lebar { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .merek :global(svg) { width: 127px; height: 32px; }
+  .kanan { display: flex; align-items: center; gap: 4px; }
+  .kanan .tombol { min-height: 40px; padding: 8px 14px; font-size: 0.875rem; white-space: nowrap; }
+  .kanan .tombol span { display: none; }
+  nav.laptop { display: none; }
+  .laptop a { color: var(--tinta); font-weight: 500; padding-block: 8px; text-decoration: underline transparent; text-underline-offset: 6px; text-decoration-thickness: 2px; transition: text-decoration-color var(--gerak); }
+  .laptop a:hover { text-decoration-color: var(--emas); }
+  summary { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -12px; color: var(--tinta); cursor: pointer; list-style: none; position: relative; z-index: 1; }
+  summary::-webkit-details-marker { display: none; }
+  #menu-hp[open]::before { content: ''; position: fixed; top: 64px; right: 0; bottom: 0; left: 0; background: rgb(36 18 26 / 0.3); }
+  #menu-hp nav { position: absolute; top: 100%; right: 12px; left: 12px; display: grid; max-height: calc(100vh - 80px); overflow-y: auto; margin-top: 4px; padding: 8px 20px; border-radius: 20px; background: #fff; box-shadow: 0 16px 48px rgb(0 0 0 / 0.16); }
+  #menu-hp nav a { padding-block: 14px; color: var(--tinta); font-size: 1.125rem; font-weight: 500; }
+  #menu-hp nav a + a { border-top: 1px solid var(--garis); }
+  @media (max-width: 350px) { .merek :global(svg) { width: 111px; height: 28px; } }
+  @media (min-width: 480px) { .kanan { gap: 12px; } .kanan .tombol span { display: inline; } }
+  @media (min-width: 1000px) {
+    header .lebar { height: 88px; }
+    .merek :global(svg) { width: 159px; height: 40px; }
+    .kanan .tombol { min-height: 48px; padding: 10px 24px; font-size: 1rem; }
+    #menu-hp[open]::before { top: 88px; }
+    #menu-hp nav { right: 64px; left: auto; width: 320px; }
+  }
+  @media (min-width: 1120px) {
+    nav.laptop { display: flex; gap: clamp(20px, 2.2vw, 32px); }
+    #menu-hp { display: none; }
+  }
+</style>
